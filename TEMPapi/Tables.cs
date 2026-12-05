@@ -1,13 +1,5 @@
 ﻿namespace TEMPapi;
 
-public class Users
-{
-    public int Id { get; set; }
-    public string Login { get; set; } = "";
-    public string Password { get; set; } = "";
-    public int BalanceInCents { get; set; } = 0;
-}
-
 public class Category
 {
     public int Id { get; set; }

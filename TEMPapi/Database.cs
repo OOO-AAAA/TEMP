@@ -4,7 +4,6 @@ namespace TEMPapi;
 
 public class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
 {
-    public DbSet<Users> Users => Set<Users>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Order> Orders => Set<Order>();
