@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using System.Text.Json;
 
 namespace TEMPapi;
@@ -16,7 +15,8 @@ public class Program
         Directory.CreateDirectory(Path.Combine(Directory.GetCurrentDirectory(), "data"));
 
         builder.Services.AddDbContext<ShopDbContext>(options =>
-            options.UseSqlite("Data Source=data/shop.db"));
+            options.UseSqlite("Data Source=data/shop.db")
+                .UseSeeding((context, _) => CatalogSeed.AddMissing((ShopDbContext)context)));
 
         builder.Services.ConfigureHttpJsonOptions(o =>
             o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower);
@@ -43,22 +43,23 @@ public class Program
         if (categoryId is > 0)
             query = query.Where(p => p.CategoryId == categoryId);
 
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            string s = search.Trim().ToLower();
-            query = query.Where(p => p.Name.ToLower().Contains(s) || p.Description.ToLower().Contains(s));
-        }
-
-        query = sort switch
-        {
-            "asc" => query.OrderBy(p => p.PriceInCents),
-            "desc" => query.OrderByDescending(p => p.PriceInCents),
-            _ => query.OrderBy(p => p.Id)
-        };
-
         var products = query
             .Select(p => new ProductDto(p.Id, p.Name, p.Description, p.PriceInCents, p.Amount, p.Photo, p.CategoryId))
             .ToList();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            string term = search.Trim();
+            products = products.Where(p => p.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
+                || p.Description.Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        products = sort switch
+        {
+            "asc" => products.OrderBy(p => p.PriceInCents).ThenBy(p => p.Id).ToList(),
+            "desc" => products.OrderByDescending(p => p.PriceInCents).ThenBy(p => p.Id).ToList(),
+            _ => products.OrderBy(p => p.Id).ToList()
+        };
 
         var categories = db.Categories
             .OrderBy(c => c.Name)
