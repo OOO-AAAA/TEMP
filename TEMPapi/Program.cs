@@ -14,12 +14,11 @@ public class Program
 
         Directory.CreateDirectory(Path.Combine(Directory.GetCurrentDirectory(), "data"));
 
-        builder.Services.AddDbContext<ShopDbContext>(options =>
-            options.UseSqlite("Data Source=data/shop.db")
-                .UseSeeding((context, _) => CatalogSeed.AddMissing((ShopDbContext)context)));
-
         builder.Services.ConfigureHttpJsonOptions(o =>
             o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower);
+
+        builder.Services.AddDbContext<ShopDbContext>(options =>
+            options.UseSqlite("Data Source=data/shop.db"));
 
         var app = builder.Build();
 
