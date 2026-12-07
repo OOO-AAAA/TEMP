@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог — ТЕМП</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shop.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="wrap header-row">
+            <a class="brand" href="/" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <nav aria-label="Главное меню">
+                <a href="/catalog.html" aria-current="page">Каталог</a>
+                <a href="/about.html">О нас</a>
+                <a href="/contacts.html">Контакты</a>
+                <a href="/reviews.html">Отзывы</a>
+            </nav>
+            <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero page-hero">
+            <div class="hero-copy">
+
+                <h1>Спортивный инвентарь</h1>
+                <p class="hero-text">Товары для тренировок дома, в зале и на улице.</p>
+
+            </div>
+            <img class="hero-photo" src="/photos/dumbbells.jpg" alt="Гантели в спортивном зале" fetchpriority="high">
+        </section>
+        <section class="catalog catalog-layout" id="catalog" aria-labelledby="catalog-title">
+            <aside class="categories" id="categories" aria-label="Категории товаров"></aside>
+            <div class="catalog-results">
+                <h2 id="catalog-title">Все товары</h2>
+                <div class="filters">
+                    <label class="search">
+                        <span class="sr-only">Поиск по каталогу</span>
+                        <span class="search-icon" aria-hidden="true"></span>
+                        <input id="search" type="search" placeholder="Найти товар" autocomplete="off">
+                    </label>
+                    <label class="sort">
+                        <span class="sr-only">Сортировка</span>
+                        <select id="sort"><option value="">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
+                    </label>
+                </div>
+                <div class="catalog-meta"><p id="catalog-status" role="status">Загружаем товары…</p></div>
+                <div class="products" id="products"></div>
+            </div>
+        </section>
+        <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+        <div class="dialog-head">
+            <h2 id="product-title">Товар</h2>
+            <button class="close-button" type="button" data-close aria-label="Закрыть карточку">×</button>
+        </div>
+        <div id="product-info"></div>
+    </dialog>
+        <template id="product-card">
+        <article class="product">
+            <button class="photo-button" type="button" data-detail>
+                <img src="" alt="" loading="lazy" width="360" height="230">
+            </button>
+            <div class="product-copy">
+                <p class="product-category"></p>
+                <h3><button class="name-button" type="button" data-detail></button></h3>
+                <div class="product-bottom">
+                    <strong class="price"></strong>
+                    <button class="add-button" type="button" data-add>В корзину</button>
+                </div>
+            </div>
+        </article>
+    </template>
+    </main>
+    <footer>
+        <div class="wrap footer-row">
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <p>Учебный магазин спортивных товаров</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -3,107 +3,75 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="ТЕМП — учебный магазин товаров для бега, фитнеса и игровых видов спорта.">
-    <title>ТЕМП — магазин спортивных товаров</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="shop.js" defer></script>
+    <title>Магазин спортивных товаров — ТЕМП</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shop.js" defer></script>
 </head>
 <body>
     <header class="header">
         <div class="wrap header-row">
-            <a class="brand" href="#" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <a class="brand" href="/" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
             <nav aria-label="Главное меню">
-                <a href="#catalog">Каталог</a>
-                <a href="#about">О магазине</a>
+                <a href="/catalog.html">Каталог</a>
+                <a href="/about.html">О нас</a>
+                <a href="/contacts.html">Контакты</a>
+                <a href="/reviews.html">Отзывы</a>
             </nav>
             <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
         </div>
     </header>
-
     <main class="wrap">
-        <section class="hero" aria-labelledby="hero-title">
+        <section class="hero home-hero">
             <div class="hero-copy">
-                <p class="eyebrow">МАГАЗИН СПОРТИВНЫХ ТОВАРОВ</p>
-                <h1 id="hero-title">Держи<br>свой темп</h1>
-                <p class="hero-text">Экипировка для пробежек, тренировок дома и командных игр.</p>
-                <a class="button primary" href="#catalog">Смотреть каталог</a>
+                <p class="eyebrow">СПОРТИВНЫЙ МАГАЗИН</p>
+                <h1>Двигайся<br>к цели</h1>
+                <p class="hero-text">Инвентарь для бега, спортивных игр и тренировок дома.</p>
+                <a class="button primary" href="/catalog.html">Перейти в каталог</a>
             </div>
-            <img class="hero-photo" src="photos/track.jpg" alt="Бегун на дорожке стадиона" fetchpriority="high">
+            <img class="hero-photo" src="/photos/track.jpg" alt="Бегун на стадионе" fetchpriority="high">
         </section>
-
-        <section class="catalog" id="catalog" aria-labelledby="catalog-title">
-            <h2 id="catalog-title">Каталог</h2>
-            <div class="filters">
-                <div class="categories" id="categories" aria-label="Категории товаров"></div>
-                <label class="search">
-                    <span class="sr-only">Поиск по каталогу</span>
-                    <span class="search-icon" aria-hidden="true"></span>
-                    <input id="search" type="search" placeholder="Найти товар" autocomplete="off">
-                </label>
+        <section class="departments" aria-labelledby="departments-title">
+            <div class="section-head"><h2 id="departments-title">Каталог</h2><a href="/catalog.html">Все товары</a></div>
+            <div class="department-grid">
+                <a class="department" href="/catalog.html?categoryId=1">
+                    <img src="/photos/road-shoes.jpg" alt="" loading="lazy"><span>Бег</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=2">
+                    <img src="/photos/hex-dumbbells.jpg" alt="" loading="lazy"><span>Фитнес</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=3">
+                    <img src="/photos/football-training.jpg" alt="" loading="lazy"><span>Игровые виды</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=4">
+                    <img src="/photos/yoga-mat-tpe.jpg" alt="" loading="lazy"><span>Йога и восстановление</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=6">
+                    <img src="/photos/tennis-racket.jpg" alt="" loading="lazy"><span>Теннис и бадминтон</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=7">
+                    <img src="/photos/training-shirt.jpg" alt="" loading="lazy"><span>Одежда</span>
+                </a>
+                <a class="department" href="/catalog.html?categoryId=8">
+                    <img src="/photos/water-bottle.jpg" alt="" loading="lazy"><span>Аксессуары</span>
+                </a>
             </div>
-            <div class="catalog-meta">
-                <p id="catalog-status" role="status">Загружаем товары…</p>
-                <label class="sort">
-                    <span class="sr-only">Сортировка</span>
-                    <select id="sort">
-                        <option value="default">По умолчанию</option>
-                        <option value="asc">Сначала дешевле</option>
-                        <option value="desc">Сначала дороже</option>
-                    </select>
-                </label>
-            </div>
-            <div class="products" id="products"></div>
+        </section>
+        <section class="feature-row" aria-label="Подборки">
+            <a class="feature" href="/catalog.html?categoryId=5">
+                <img src="/photos/treadmill.jpg" alt="" loading="lazy">
+                <div><h2>Тренажёры для дома</h2><p>Дорожки, велотренажёры и скамьи</p></div>
+            </a>
+            <a class="feature" href="/catalog.html?categoryId=2">
+                <img src="/photos/iron-kettlebell.jpg" alt="" loading="lazy">
+                <div><h2>Силовые тренировки</h2><p>Гантели, гири и штанги</p></div>
+            </a>
         </section>
     </main>
-
-    <footer id="about">
+    <footer>
         <div class="wrap footer-row">
-            <p class="brand"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</p>
-            <p>Учебный магазин спортивных товаров. Заказы сохраняются для демонстрации, без доставки и оплаты.</p>
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <p>Учебный магазин спортивных товаров</p>
         </div>
     </footer>
-
-    <dialog id="product-dialog" class="product-dialog">
-        <div class="dialog-head">
-            <h2 id="product-title">Товар</h2>
-            <button class="close-button" type="button" data-close aria-label="Закрыть карточку">×</button>
-        </div>
-        <div id="product-info"></div>
-    </dialog>
-
-    <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
-        <div class="dialog-head">
-            <h2 id="cart-title">Корзина</h2>
-            <button class="close-button" type="button" data-close aria-label="Закрыть корзину">×</button>
-        </div>
-        <div id="cart-items"></div>
-        <div class="cart-total" id="cart-total" hidden><span>Итого</span><strong id="total">0</strong></div>
-        <form id="checkout" hidden>
-            <h3>Оформление заказа</h3>
-            <label>Имя <input name="customer" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например, Алексей"></label>
-            <label>Телефон <input name="contact" type="tel" required maxlength="22" autocomplete="tel" placeholder="+375 29 000 00 00"></label>
-            <p class="form-note">Для проверки можно указать вымышленные данные.</p>
-            <button class="button primary" type="submit">Сохранить заказ</button>
-        </form>
-        <p id="order-status" role="status"></p>
-    </dialog>
-
-    <div class="toast" id="toast" role="status"></div>
-
-    <template id="product-card">
-        <article class="product">
-            <button class="photo-button" type="button" data-detail>
-                <img src="" alt="" loading="lazy" width="360" height="230">
-            </button>
-            <div class="product-copy">
-                <p class="product-category"></p>
-                <h3><button class="name-button" type="button" data-detail></button></h3>
-                <div class="product-bottom">
-                    <strong class="price"></strong>
-                    <button class="add-button" type="button" data-add>В корзину</button>
-                </div>
-            </div>
-        </article>
-    </template>
 </body>
 </html>

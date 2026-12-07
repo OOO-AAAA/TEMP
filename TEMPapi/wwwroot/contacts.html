@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Контакты — ТЕМП</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shop.js" defer></script>
+    <script src="/feedback.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="wrap header-row">
+            <a class="brand" href="/" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <nav aria-label="Главное меню">
+                <a href="/catalog.html">Каталог</a>
+                <a href="/about.html">О нас</a>
+                <a href="/contacts.html" aria-current="page">Контакты</a>
+                <a href="/reviews.html">Отзывы</a>
+            </nav>
+            <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero page-hero">
+            <div class="hero-copy">
+
+                <h1>Контакты</h1>
+                <p class="hero-text">Вопросы об ассортименте и оформлении заказа.</p>
+
+            </div>
+            <img class="hero-photo" src="/photos/sports-bag.jpg" alt="Спортивная сумка" fetchpriority="high">
+        </section>
+        <section class="info-grid">
+            <div class="info-panel">
+                <h2>Связь с командой</h2>
+                <dl>
+                    <dt>Город проекта</dt><dd>Минск</dd>
+                    <dt>Учебная группа</dt><dd>ПО-2407</dd>
+                    <dt>Проект</dt><dd>Магазин спортивных товаров «ТЕМП»</dd>
+                </dl>
+                <a class="text-link" href="https://www.openstreetmap.org/#map=12/53.9023/27.5619">Минск на карте</a>
+            </div>
+            <form class="info-panel page-form" id="contact-form">
+                <h2>Напишите нам</h2>
+                <p>В учебной версии сообщение сохранится в этом браузере.</p>
+                <label>Имя <input name="name" required maxlength="60" autocomplete="name"></label>
+                <label>Сообщение <textarea name="message" rows="4" required maxlength="1000"></textarea></label>
+                <button class="button primary" type="submit">Сохранить сообщение</button>
+                <p role="status" id="contact-status"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer-row">
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <p>Учебный магазин спортивных товаров</p>
+        </div>
+    </footer>
+</body>
+</html>

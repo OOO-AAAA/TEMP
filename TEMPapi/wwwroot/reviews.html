@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Отзывы — ТЕМП</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shop.js" defer></script>
+    <script src="/feedback.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="wrap header-row">
+            <a class="brand" href="/" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <nav aria-label="Главное меню">
+                <a href="/catalog.html">Каталог</a>
+                <a href="/about.html">О нас</a>
+                <a href="/contacts.html">Контакты</a>
+                <a href="/reviews.html" aria-current="page">Отзывы</a>
+            </nav>
+            <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero page-hero">
+            <div class="hero-copy">
+
+                <h1>Отзывы</h1>
+                <p class="hero-text">Поделитесь впечатлением о каталоге и оформлении заказа.</p>
+
+            </div>
+            <img class="hero-photo" src="/photos/volleyball.jpg" alt="Мяч на спортивной площадке" fetchpriority="high">
+        </section>
+        <section class="info-grid">
+            <div class="info-panel">
+                <h2>Отзывы покупателей</h2>
+                <p id="review-summary"></p>
+                <div class="review-list" id="review-list"></div>
+            </div>
+            <form class="info-panel page-form" id="review-form">
+                <h2>Оставить отзыв</h2>
+                <p>Отзывы в учебной версии видны в этом браузере.</p>
+                <label>Имя <input name="name" required maxlength="60" autocomplete="name"></label>
+                <label>Оценка <select name="rating" required>
+                    <option value="">Выберите оценку</option><option value="5">5 — отлично</option>
+                    <option value="4">4 — хорошо</option><option value="3">3 — нормально</option>
+                    <option value="2">2 — плохо</option><option value="1">1 — очень плохо</option>
+                </select></label>
+                <label>Отзыв <textarea name="message" rows="4" required maxlength="500"></textarea></label>
+                <button class="button primary" type="submit">Добавить отзыв</button>
+                <p role="status" id="review-status"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer-row">
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <p>Учебный магазин спортивных товаров</p>
+        </div>
+    </footer>
+</body>
+</html>

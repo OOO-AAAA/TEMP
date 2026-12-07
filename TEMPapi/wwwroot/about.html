@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>О нас — ТЕМП</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/shop.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="wrap header-row">
+            <a class="brand" href="/" aria-label="ТЕМП — главная"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <nav aria-label="Главное меню">
+                <a href="/catalog.html">Каталог</a>
+                <a href="/about.html" aria-current="page">О нас</a>
+                <a href="/contacts.html">Контакты</a>
+                <a href="/reviews.html">Отзывы</a>
+            </nav>
+            <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero page-hero">
+            <div class="hero-copy">
+
+                <h1>О магазине</h1>
+                <p class="hero-text">ТЕМП — учебный интернет-магазин спортивных товаров.</p>
+
+            </div>
+            <img class="hero-photo" src="/photos/track.jpg" alt="Дорожки стадиона" fetchpriority="high">
+        </section>
+        <section class="info-panel">
+            <h2>Спорт в привычном ритме</h2>
+            <p>В каталоге собраны товары для пробежек, силовых тренировок, йоги и спортивных игр. Отдельные разделы посвящены домашним тренажёрам, спортивной одежде и аксессуарам.</p>
+            <p>На карточке можно посмотреть описание товара и его остаток. Корзина сохраняется между страницами, а демонстрационный заказ получает номер после записи в SQLite.</p>
+            <a class="button primary" href="/catalog.html">Открыть каталог</a>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer-row">
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">///</span> ТЕМП</a>
+            <p>Учебный магазин спортивных товаров</p>
+        </div>
+    </footer>
+</body>
+</html>
