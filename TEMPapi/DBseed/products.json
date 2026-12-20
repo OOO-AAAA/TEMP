@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "name": "Кроссовки Pace",
+    "description": "Для ежедневных пробежек",
+    "priceInCents": 89900,
+    "amount": 12,
+    "photo": "red-shoe.jpg",
+    "categoryId": 1,
+    "category": null
+  },
+  {
+    "id": 2,
+    "name": "Гиря 10 кг",
+    "description": "Пара, неопреновое покрытие",
+    "priceInCents": 64500,
+    "amount": 5,
+    "photo": "kettlebell.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 3,
+    "name": "Тенисная ракетка",
+    "description": "Для большого тениса",
+    "priceInCents": 19900,
+    "amount": 0,
+    "photo": "tennis.jpg",
+    "categoryId": 3,
+    "category": null
+  },
+  {
+    "id": 4,
+    "name": "Мяч баскетбольный",
+    "description": "Размер 5, ручная сшивка",
+    "priceInCents": 55000,
+    "amount": 30,
+    "photo": "basketball.jpg",
+    "categoryId": 3,
+    "category": null
+  },
+  {
+    "id": 5,
+    "name": "Коврик для йоги",
+    "description": "Есть разные размеры и расцветки",
+    "priceInCents": 9900,
+    "amount": 50,
+    "photo": "mats.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 6,
+    "name": "Гантели",
+    "description": "Разборные (возможны разные комбинации веса)",
+    "priceInCents": 30000,
+    "amount": 10,
+    "photo": "dumbbells.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 7,
+    "name": "Гексагональные гантели",
+    "description": "Пара гантелей с обрезиненными гранями",
+    "priceInCents": 7900,
+    "amount": 23,
+    "photo": "hex-dumbbells.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 8,
+    "name": "Чугунная гиря 16 кг",
+    "description": "Литая гиря для силовых тренировок",
+    "priceInCents": 11900,
+    "amount": 4,
+    "photo": "iron-kettlebell.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 9,
+    "name": "Фитнес-резинки",
+    "description": "Набор лент разного сопротивления",
+    "priceInCents": 2900,
+    "amount": 6,
+    "photo": "fitness-bands.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 10,
+    "name": "Упоры для отжиманий",
+    "description": "Пара нескользящих упоров для упражнений",
+    "priceInCents": 2900,
+    "amount": 58,
+    "photo": "push-up-bars.jpg",
+    "categoryId": 2,
+    "category": null
+  },
+  {
+    "id": 11,
+    "name": "Коврик для йоги TPE",
+    "description": "Мягкий коврик для практики дома и в зале",
+    "priceInCents": 4490,
+    "amount": 34,
+    "photo": "yoga-mat-tpe.jpg",
+    "categoryId": 4,
+    "category": null
+  },
+  {
+    "id": 12,
+    "name": "Блоки для йоги",
+    "description": "Два блока для опоры и растяжки",
+    "priceInCents": 2900,
+    "amount": 86,
+    "photo": "yoga-blocks.jpg",
+    "categoryId": 4,
+    "category": null
+  },
+  {
+    "id": 13,
+    "name": "Массажный ролл",
+    "description": "Рельефный ролик для восстановления после нагрузки",
+    "priceInCents": 3900,
+    "amount": 93,
+    "photo": "foam-roller.jpg",
+    "categoryId": 4,
+    "category": null
+  },
+  {
+    "id": 14,
+    "name": "Асфальтовые кроссовки",
+    "description": "Беговая обувь с мягкой амортизацией",
+    "priceInCents": 18900,
+    "amount": 45,
+    "photo": "road-shoes.jpg",
+    "categoryId": 1,
+    "category": null
+  },
+  {
+    "id": 15,
+    "name": "Трейловые кроссовки",
+    "description": "Рельефная подошва для грунта и троп",
+    "priceInCents": 21900,
+    "amount": 23,
+    "photo": "trail-shoes.jpg",
+    "categoryId": 1,
+    "category": null
+  },
+  {
+    "id": 16,
+    "name": "Беговой пояс",
+    "description": "Компактный пояс для телефона и ключей",
+    "priceInCents": 3290,
+    "amount": 98,
+    "photo": "running-belt.jpg",
+    "categoryId": 1,
+    "category": null
+  },
+  {
+    "id": 17,
+    "name": "Футбольный мяч",
+    "description": "Тренировочный мяч для поля",
+    "priceInCents": 6490,
+    "amount": 65,
+    "photo": "football-training.jpg",
+    "categoryId": 3,
+    "category": null
+  },
+  {
+    "id": 18,
+    "name": "Волейбольный мяч",
+    "description": "Мяч для игр и тренировок в зале",
+    "priceInCents": 5900,
+    "amount": 57,
+    "photo": "volleyball.jpg",
+    "categoryId": 3,
+    "category": null
+  },
+  {
+    "id": 19,
+    "name": "Теннисная ракетка",
+    "description": "Лёгкая ракетка для любительской игры",
+    "priceInCents": 10900,
+    "amount": 67,
+    "photo": "tennis-racket.jpg",
+    "categoryId": 6,
+    "category": null
+  },
+  {
+    "id": 20,
+    "name": "Набор для бадминтона",
+    "description": "Две ракетки, воланы и чехол",
+    "priceInCents": 5900,
+    "amount": 68,
+    "photo": "badminton-set.jpg",
+    "categoryId": 6,
+    "category": null
+  },
+  {
+    "id": 21,
+    "name": "Складная беговая дорожка",
+    "description": "Компактная модель для спокойных домашних пробежек",
+    "priceInCents": 45900,
+    "amount": 69,
+    "photo": "treadmill.jpg",
+    "categoryId": 5,
+    "category": null
+  },
+  {
+    "id": 22,
+    "name": "Велотренажёр",
+    "description": "Домашний тренажёр с регулируемым сиденьем",
+    "priceInCents": 49900,
+    "amount": 34,
+    "photo": "exercise-bike.jpg",
+    "categoryId": 5,
+    "category": null
+  },
+  {
+    "id": 23,
+    "name": "Спортивная футболка",
+    "description": "Лёгкая футболка для повседневных тренировок",
+    "priceInCents": 3900,
+    "amount": 32,
+    "photo": "training-shirt.jpg",
+    "categoryId": 7,
+    "category": null
+  },
+  {
+    "id": 24,
+    "name": "Спортивная ветровка",
+    "description": "Лёгкая куртка для занятий на улице",
+    "priceInCents": 9900,
+    "amount": 43,
+    "photo": "windbreaker.jpg",
+    "categoryId": 7,
+    "category": null
+  },
+  {
+    "id": 25,
+    "name": "Бутылка для воды",
+    "description": "Спортивная бутылка с закрывающейся крышкой",
+    "priceInCents": 2490,
+    "amount": 53,
+    "photo": "water-bottle.jpg",
+    "categoryId": 8,
+    "category": null
+  },
+  {
+    "id": 26,
+    "name": "Спортивная сумка",
+    "description": "Сумка для формы и обуви",
+    "priceInCents": 6900,
+    "amount": 52,
+    "photo": "sports-bag.jpg",
+    "categoryId": 8,
+    "category": null
+  }
+]
