@@ -21,12 +21,12 @@
   },
   {
     "id": 3,
-    "name": "Тенисная ракетка",
-    "description": "Для большого тениса",
+    "name": "Теннисная ракетка",
+    "description": "Для большого тенниса",
     "priceInCents": 19900,
     "amount": 0,
     "photo": "tennis.jpg",
-    "categoryId": 3,
+    "categoryId": 6,
     "category": null
   },
   {
