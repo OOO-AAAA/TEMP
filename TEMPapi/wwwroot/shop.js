@@ -8,8 +8,10 @@ document.body.insertAdjacentHTML("beforeend", `
         <div class="cart-total" id="cart-total" hidden><span>Итого</span><strong id="total">0</strong></div>
         <form id="checkout" hidden>
             <h3>Оформление заказа</h3>
-            <label>Имя <input name="customer" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Например, Алексей"></label>
-            <label>Телефон <input name="contact" type="tel" required maxlength="22" autocomplete="tel" placeholder="+375 29 000 00 00"></label>
+            <label>Имя <input name="customer" required minlength="2" maxlength="60"
+                autocomplete="given-name" placeholder="Например, Алексей"></label>
+            <label>Телефон <input name="contact" type="tel" required maxlength="22"
+                autocomplete="tel" placeholder="+375 29 000 00 00"></label>
             <p class="form-note">Для проверки можно указать вымышленные данные.</p>
             <button class="button primary" type="submit">Сохранить заказ</button>
         </form>
@@ -19,6 +21,7 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="toast" id="toast" role="status"></div>
 `);
 
+const { parseCart, cartLines, normalizeCart, cartSummary, buildCatalogQuery, photoUrl, validateOrder } = ShopValidation;
 const categories = document.querySelector("#categories");
 const productsGrid = document.querySelector("#products");
 const catalogStatus = document.querySelector("#catalog-status");
@@ -45,9 +48,7 @@ const cart = readCart();
 
 function readCart() {
     try {
-        const saved = JSON.parse(localStorage.getItem("temp-shop-cart"));
-        return new Map(Array.isArray(saved) ? saved.filter(line =>
-            Array.isArray(line) && Number.isSafeInteger(line[0]) && Number.isSafeInteger(line[1]) && line[1] > 0) : []);
+        return parseCart(localStorage.getItem("temp-shop-cart"));
     } catch {
         return new Map();
     }
@@ -67,13 +68,16 @@ function priceText(value) {
 
 function create(tag, value, className) {
     const element = document.createElement(tag);
-    if (value !== undefined) element.textContent = value;
-    if (className) element.className = className;
+    if (value !== undefined) { element.textContent = value; }
+    if (className) { element.className = className; }
     return element;
 }
 
-function findProduct(id) {
-    return catalog.products.find(product => product.id === id);
+function productImage(product, alt) {
+    const image = create("img");
+    image.src = photoUrl(product.photo);
+    image.alt = alt;
+    return image;
 }
 
 function renderCategories() {
@@ -99,7 +103,7 @@ function renderCatalog(visible) {
     visible.forEach(product => {
         const card = cardTemplate.content.cloneNode(true);
         const category = catalog.categories.find(item => item.id === product.category_id);
-        card.querySelector("img").src = "/photos/" + encodeURIComponent(product.photo);
+        card.querySelector("img").src = photoUrl(product.photo);
         card.querySelector("img").alt = product.name;
         card.querySelector(".product-category").textContent = category?.name || "";
         card.querySelector(".name-button").textContent = product.name;
@@ -110,7 +114,7 @@ function renderCatalog(visible) {
         const add = card.querySelector("[data-add]");
         add.setAttribute("aria-label", "В корзину: " + product.name);
         add.disabled = product.stock === 0;
-        if (add.disabled) add.textContent = "Нет в наличии";
+        if (add.disabled) { add.textContent = "Нет в наличии"; }
         add.addEventListener("click", () => addToCart(product));
         productsGrid.append(card);
     });
@@ -118,16 +122,15 @@ function renderCatalog(visible) {
 
 function showProduct(product) {
     const info = document.querySelector("#product-info");
-    const image = create("img");
-    image.src = "/photos/" + encodeURIComponent(product.photo);
-    image.alt = product.name;
+    const image = productImage(product, product.name);
     const bottom = create("div", undefined, "product-bottom");
     const add = create("button", "В корзину", "button primary");
     add.type = "button";
     add.disabled = product.stock === 0;
     add.addEventListener("click", () => {
         if (addToCart(product)) {
-            add.textContent = cart.get(product.id) >= product.stock ? "Весь остаток в корзине" : "Добавлено. Добавить ещё";
+            const full = cart.get(product.id) >= product.stock;
+            add.textContent = full ? "Весь остаток в корзине" : "Добавлено. Добавить ещё";
         }
     });
     bottom.append(create("strong", priceText(product.price_in_cents)), add);
@@ -153,8 +156,11 @@ function addToCart(product) {
 }
 
 function setQuantity(id, quantity) {
-    if (quantity > 0) cart.set(id, quantity);
-    else cart.delete(id);
+    if (quantity > 0) {
+        cart.set(id, quantity);
+    } else {
+        cart.delete(id);
+    }
     saveCart();
     renderCart();
 }
@@ -168,20 +174,14 @@ function notify(message) {
 
 function renderCart() {
     const items = document.querySelector("#cart-items");
-    let total = 0;
-    let count = 0;
+    const { total, count } = cartSummary(cart, catalog.products);
     items.replaceChildren();
 
-    for (const [id, quantity] of cart) {
-        const product = findProduct(id);
-        if (!product) continue;
-        total += product.price_in_cents * quantity;
-        count += quantity;
+    for (const { id, quantity, product } of cartLines(cart, catalog.products)) {
+        if (!product) { continue; }
 
         const row = create("div", undefined, "cart-row");
-        const image = create("img");
-        image.src = "/photos/" + encodeURIComponent(product.photo);
-        image.alt = "";
+        const image = productImage(product, "");
         const title = create("div");
         title.append(create("strong", product.name), create("p", priceText(product.price_in_cents * quantity)));
         const controls = create("div", undefined, "quantity");
@@ -199,7 +199,7 @@ function renderCart() {
         items.append(row);
     }
 
-    if (!count) items.append(create("p", "Корзина пока пуста."));
+    if (!count) { items.append(create("p", "Корзина пока пуста.")); }
     document.querySelector("#cart-count").textContent = count;
     document.querySelector("#total").textContent = priceText(total);
     document.querySelector("#cart-total").hidden = !count;
@@ -209,8 +209,9 @@ function renderCart() {
 async function requestJson(url, options) {
     const response = await fetch(url, { cache: "no-store", ...options });
     const data = await response.json().catch(() => null);
-    if (!response.ok || !data)
+    if (!response.ok || !data) {
         throw new Error(data?.error || "Сервер не смог обработать запрос.");
+    }
     return data;
 }
 
@@ -218,11 +219,7 @@ async function refreshResults() {
     filterRequest?.abort();
     const controller = new AbortController();
     filterRequest = controller;
-    const query = new URLSearchParams();
-    if (categoryId) query.set("categoryId", categoryId);
-    if (search.value.trim()) query.set("search", search.value.trim());
-    if (sort.value) query.set("sort", sort.value);
-    const suffix = query.toString() ? "?" + query : "";
+    const suffix = buildCatalogQuery({ categoryId, search: search.value, sort: sort.value });
     history.replaceState(null, "", location.pathname + suffix);
     const title = catalog.categories.find(category => category.id === categoryId)?.name;
     document.querySelector("#catalog-title").textContent = title || "Все товары";
@@ -234,33 +231,32 @@ async function refreshResults() {
 
     try {
         const result = await requestJson("/api/catalog" + suffix, { signal: controller.signal });
-        if (!controller.signal.aborted) renderCatalog(result.products);
+        if (!controller.signal.aborted) { renderCatalog(result.products); }
     } catch (error) {
-        if (error.name !== "AbortError")
+        if (error.name !== "AbortError") {
             catalogStatus.textContent = "Не удалось обновить результаты. Попробуйте ещё раз.";
+        }
     }
 }
 
 async function loadCatalog() {
     catalog = await requestJson("/api/catalog");
-
-    for (const [id, quantity] of cart) {
-        const product = findProduct(id);
-        if (!product || !product.stock || !Number.isInteger(quantity) || quantity < 1) {
-            cart.delete(id);
-        } else if (quantity > product.stock) {
-            cart.set(id, product.stock);
-        }
-    }
+    normalizeCart(cart, catalog.products);
     saveCart();
     renderCart();
 }
 
 checkout.addEventListener("submit", async event => {
     event.preventDefault();
-    if (ordering) return;
-    const submit = checkout.querySelector('[type="submit"]');
+    if (ordering) { return; }
+    const submit = checkout.querySelector("[type=\"submit\"]");
     const formData = new FormData(checkout);
+    const order = validateOrder({ customer: formData.get("customer"), contact: formData.get("contact") });
+    if (!order.ok) {
+        orderStatus.textContent = order.error;
+        orderStatus.classList.add("error");
+        return;
+    }
     ordering = true;
     submit.disabled = true;
     renderCart();
@@ -272,13 +268,11 @@ checkout.addEventListener("submit", async event => {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                customer: formData.get("customer"),
-                contact: formData.get("contact"),
+                ...order.value,
                 items: [...cart].map(([id, quantity]) => ({ id, quantity }))
             })
         });
-        for (const [id, quantity] of cart)
-            findProduct(id).stock -= quantity;
+        // Stock is refreshed from the server by loadCatalog() in the finally block.
         cart.clear();
         saveCart();
         checkout.reset();
@@ -291,25 +285,20 @@ checkout.addEventListener("submit", async event => {
         submit.disabled = false;
         renderCart();
         await loadCatalog().catch(() => {});
-        if (productsGrid) await refreshResults();
+        if (productsGrid) { await refreshResults(); }
     }
 });
 
-document.querySelector("#open-cart").addEventListener("click", async () => {
-    cartDialog.showModal();
-    await ready;
-    renderCart();
-});
 document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => button.closest("dialog").close());
 });
 
 const ready = loadCatalog().then(() => {
-    if (!productsGrid) return;
-    if (!catalog.categories.some(category => category.id === categoryId)) categoryId = 0;
+    if (!productsGrid) { return; }
+    if (!catalog.categories.some(category => category.id === categoryId)) { categoryId = 0; }
     search.value = params.get("search") || "";
     sort.value = params.get("sort") || "";
-    if (!sort.value) sort.selectedIndex = 0;
+    if (!sort.value) { sort.selectedIndex = 0; }
     renderCategories();
     refreshResults();
 
@@ -320,6 +309,12 @@ const ready = loadCatalog().then(() => {
     });
     sort.addEventListener("change", refreshResults);
 }).catch(() => {
-    if (catalogStatus) catalogStatus.textContent = "Каталог временно недоступен. Обновите страницу.";
+    if (catalogStatus) { catalogStatus.textContent = "Каталог временно недоступен. Обновите страницу."; }
     orderStatus.textContent = "Не удалось связаться с магазином.";
+});
+
+document.querySelector("#open-cart").addEventListener("click", async () => {
+    cartDialog.showModal();
+    await ready;
+    renderCart();
 });

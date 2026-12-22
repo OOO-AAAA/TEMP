@@ -3,3 +3,6 @@ obj/
 .vs/
 .DS_Store
 data/
+node_modules/
+coverage/
+reports/tmp/

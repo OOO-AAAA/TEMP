@@ -1,0 +1,48 @@
+TEMPapi\wwwroot\feedback.js
+  60:1  warning  This line has a length of 125. Maximum allowed is 120                                                                                       max-len
+  78:1  error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+
+TEMPapi\wwwroot\shop.js
+   11:1   warning  This line has a length of 150. Maximum allowed is 120                                                                                       max-len
+   12:1   warning  This line has a length of 143. Maximum allowed is 120                                                                                       max-len
+   46:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   56:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   64:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   68:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   70:30  warning  Expected { after 'if' condition                                                                                                             curly
+   71:20  warning  Expected { after 'if' condition                                                                                                             curly
+   75:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   79:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+   95:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  113:27  warning  Expected { after 'if' condition                                                                                                             curly
+  119:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  130:1   warning  This line has a length of 123. Maximum allowed is 120                                                                                       max-len
+  140:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  155:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  156:23  warning  Expected { after 'if' condition                                                                                                             curly
+  157:10  warning  Expected { after 'else'                                                                                                                     curly
+  162:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  169:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  177:23  warning  Expected { after 'if' condition                                                                                                             curly
+  202:17  warning  Expected { after 'if' condition                                                                                                             curly
+  209:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  213:9   warning  Expected { after 'if' condition                                                                                                             curly
+  217:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  217:1   warning  Async function 'refreshResults' has a complexity of 12. Maximum allowed is 10                                                               complexity
+  222:21  warning  Expected { after 'if' condition                                                                                                             curly
+  223:30  warning  Expected { after 'if' condition                                                                                                             curly
+  224:21  warning  Expected { after 'if' condition                                                                                                             curly
+  237:41  warning  Expected { after 'if' condition                                                                                                             curly
+  240:13  warning  Expected { after 'if' condition                                                                                                             curly
+  244:1   error    Unexpected function declaration in the global scope, wrap in an IIFE for a local variable, assign as global property for a global variable  no-implicit-globals
+  261:19  warning  Expected { after 'if' condition                                                                                                             curly
+  281:13  warning  Expected { after 'for-of'                                                                                                                   curly
+  294:27  warning  Expected { after 'if' condition                                                                                                             curly
+  300:11  error    'ready' was used before it was defined                                                                                                      no-use-before-define
+  308:24  warning  Expected { after 'if' condition                                                                                                             curly
+  309:75  warning  Expected { after 'if' condition                                                                                                             curly
+  312:22  warning  Expected { after 'if' condition                                                                                                             curly
+  323:24  warning  Expected { after 'if' condition                                                                                                             curly
+
+✖ 42 problems (17 errors, 25 warnings)
+  0 errors and 20 warnings potentially fixable with the `--fix` option.

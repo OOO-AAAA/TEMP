@@ -1,25 +1,35 @@
+const { validateContact, validateReview, parseReviews, averageRating } = ShopValidation;
 const contactForm = document.querySelector("#contact-form");
 const reviewForm = document.querySelector("#review-form");
 
-if (contactForm) {
-    contactForm.addEventListener("submit", event => {
+// Common submit flow: validate form data, save it and show the result in the status element.
+function handleForm(form, { status, validate, save, failMessage }) {
+    form.addEventListener("submit", event => {
         event.preventDefault();
-        const data = new FormData(contactForm);
-        const name = data.get("name").trim();
-        const message = data.get("message").trim();
-        const status = document.querySelector("#contact-status");
-        if (!name || !message) {
-            status.textContent = "Введите имя и сообщение.";
+        const output = document.querySelector(status);
+        const result = validate(Object.fromEntries(new FormData(form)));
+        if (!result.ok) {
+            output.textContent = result.error;
             return;
         }
-
         try {
-            localStorage.setItem("temp-contact", JSON.stringify({ name, message }));
-            contactForm.reset();
-            status.textContent = "Сообщение сохранено в этом браузере.";
+            output.textContent = save(result.value);
+            form.reset();
         } catch {
-            status.textContent = "Браузер не смог сохранить сообщение.";
+            output.textContent = failMessage;
         }
+    });
+}
+
+if (contactForm) {
+    handleForm(contactForm, {
+        status: "#contact-status",
+        validate: validateContact,
+        save: value => {
+            localStorage.setItem("temp-contact", JSON.stringify(value));
+            return "Сообщение сохранено в этом браузере.";
+        },
+        failMessage: "Браузер не смог сохранить сообщение."
     });
 }
 
@@ -29,35 +39,23 @@ if (reviewForm) {
     const summary = document.querySelector("#review-summary");
     renderReviews();
 
-    reviewForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const data = new FormData(reviewForm);
-        const name = data.get("name").trim();
-        const message = data.get("message").trim();
-        const rating = Number(data.get("rating"));
-        const status = document.querySelector("#review-status");
-        if (!name || !message || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-            status.textContent = "Введите имя, оценку и отзыв.";
-            return;
-        }
-
-        try {
-            const review = { name, message, rating };
+    handleForm(reviewForm, {
+        status: "#review-status",
+        validate: validateReview,
+        save: review => {
             localStorage.setItem("temp-reviews", JSON.stringify([review, ...reviews]));
             reviews.unshift(review);
-            reviewForm.reset();
             renderReviews();
-            status.textContent = "Отзыв добавлен.";
-        } catch {
-            status.textContent = "Браузер не смог сохранить отзыв.";
-        }
+            return "Отзыв добавлен.";
+        },
+        failMessage: "Браузер не смог сохранить отзыв."
     });
 
     function renderReviews() {
         list.replaceChildren();
-        const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+        const average = averageRating(reviews).toLocaleString("ru", { maximumFractionDigits: 1 });
         summary.textContent = reviews.length
-            ? `Средняя оценка ${average.toLocaleString("ru", { maximumFractionDigits: 1 })} из 5 · отзывов ${reviews.length}`
+            ? `Средняя оценка ${average} из 5 · отзывов ${reviews.length}`
             : "Пока нет отзывов. Оставьте первый.";
         for (const review of reviews) {
             const card = document.createElement("article");
@@ -77,10 +75,7 @@ if (reviewForm) {
 
 function readReviews() {
     try {
-        const saved = JSON.parse(localStorage.getItem("temp-reviews"));
-        return Array.isArray(saved) ? saved.filter(review => review && typeof review.name === "string"
-            && typeof review.message === "string" && Number.isInteger(review.rating)
-            && review.rating >= 1 && review.rating <= 5) : [];
+        return parseReviews(localStorage.getItem("temp-reviews"));
     } catch {
         return [];
     }
